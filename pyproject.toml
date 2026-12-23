@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "callout-reader"
+version = "0.1.0"
+description = "Turn a scanned parts drawing and its parts list into a page you can click."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rangsiman Chantasorn" }]
+requires-python = ">=3.10"
+keywords = ["ocr", "technical-drawing", "exploded-view", "parts-catalog", "parts-list", "callout", "hotspot", "manuals"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Manufacturing",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+  "numpy>=1.26",
+  "onnxruntime>=1.20",
+  "opencv-python-headless>=4.9",
+  "pypdfium2>=5",
+  "rapidocr>=3.10,<4",
+]
+
+[project.scripts]
+callout-reader = "callout_reader.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/therealsunson/callout-reader"
+Issues = "https://github.com/therealsunson/callout-reader/issues"
+
+[dependency-groups]
+dev = ["pillow>=10.1", "pytest>=8", "ruff>=0.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/callout_reader"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/README.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
